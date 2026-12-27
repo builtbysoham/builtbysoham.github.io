@@ -24,7 +24,8 @@ const PIC=[
  ["#ff3b1f,ON,84,90,","#2f5bff,OFF,212,86,d2","#7ee081,UP,104,156,d3","#ff6ad5,GO,196,156,d2"].map(x=>{const[a,b,X,Y,d]=x.split(",");return`<g class="fo ${d}"><rect x="${X-36}" y="${Y-28}" width="72" height="56" rx="24" fill="${a}" stroke="#0c0c0c" stroke-width="5"/><text x="${X}" y="${+Y+10}" text-anchor="middle" font-size="27" font-family="Anton,Impact">${b}</text></g>`}).join(""),
  '<g class="fo"><path d="M86 96Q150 -20 214 96" fill="none" stroke="#0c0c0c" stroke-width="9"/><rect x="70" y="86" width="160" height="96" rx="20" fill="#f4efe6" stroke="#0c0c0c" stroke-width="5"/><path d="M84 108h132" stroke="#ff3b1f" stroke-width="6"/><rect x="184" y="120" width="30" height="50" rx="8" fill="#2f5bff" stroke="#0c0c0c" stroke-width="4"/><rect x="90" y="124" width="78" height="42" rx="7" fill="#ffd23f" stroke="#0c0c0c" stroke-width="4"/></g>'];
 const WANT=[[["Makers and factories","工厂与制造商"],["People who can turn a sketch into a sample, and a sample into a first run.","能把草图变成样品，再把样品变成首批订单的伙伴。"]],[["Building","正在打造"],["A new venture, made on the ground in Shanghai with a cross-cultural founding team.","与跨文化创始团队一起，在上海落地打造全新项目。"]],[["First customers","第一批用户"],["Anyone in the city willing to try something new and tell us the truth about it.","愿意尝试新产品，并且说真话的上海朋友。"]]];
-const PH=[["你好！我是 Soham，来自英国利兹。","Nǐ hǎo! Wǒ shì Soham, láizì Yīngguó Lìzī.","Hello! I'm Soham, from Leeds in the UK."],["我在找工厂做样品。","Wǒ zài zhǎo gōngchǎng zuò yàngpǐn.","I'm looking for a factory to make samples."],["起订量是多少？","Qǐdìngliàng shì duōshao?","What is the minimum order?"],["我正在上海打造新项目。","Wǒ zhèngzài Shànghǎi dǎzào xīn xiàngmù.","I'm building something new in Shanghai."],["可以加个微信吗？","Kěyǐ jiā ge Wēixìn ma?","Can we connect on WeChat?"],["谢谢，合作愉快！","Xièxie, hézuò yúkuài!","Thank you, here's to working together!"]];
+/* audio/1.mp3 to audio/6.mp3 are these phrases in this order: record a new file if you change one */
+const PH=[["你好！我是 Soham，来自英国利兹。","Nǐ hǎo! Wǒ shì Soham, láizì Yīngguó Lìzī.","Hello! I'm Soham, from Leeds in the UK."],["我在找工厂做样品。","Wǒ zài zhǎo gōngchǎng zuò yàngpǐn.","I'm looking for a factory to make samples."],["起订量是多少？","Qǐdìngliàng shì duōshao?","What is the minimum order?"],["我正在上海打造新项目。","Wǒ zhèngzài Shànghǎi dǎzào xīn xiàngmù.","I'm building something new in Shanghai."],["可以加个微信吗？","Kěyǐ jiā ge Wēixìn ma?","Can we connect on WeChat?"],["谢谢您，合作愉快！","Xièxie nín, hézuò yúkuài!","Thank you, here's to working together!"]];
 const FIG=[[150,"","+",["businesses built","个创业项目"]],[504,"$","K+",["revenue generated","美元累计营收"]],[180,"$","K+",["funds raised","美元累计融资"]],[7,"","",["countries in four years","个国家，四年"]]];
 const AW=[["King's Scout Award","国王童军奖",["2025","2025"],["The top award in UK Scouting","英国童军的最高奖项"]],["Gold Duke of Edinburgh's Award","爱丁堡公爵金奖",["2025","2025"],["The highest of its three levels","三个级别中的最高级"]],["ATCL Diploma","ATCL 文凭",["Distinction","优异"],["Communication Skills, Trinity College London","沟通技能，伦敦圣三一学院"]],["ESB Spoken English","ESB 英语口语",["Distinction","优异"],["English Speaking Board","英语口语委员会认证"]],["Cambridge & Durham debating","剑桥与杜伦辩论赛",["Finalist","决赛选手"],["Debating competition","辩论竞赛"]],["House debating","学院辩论赛",["Champion","冠军"],["School competition","校内比赛"]],["Scout Patrol Leader","童军小队长",["Leader","队长"],["Scouting leadership role","童军领导职务"]],["Shanghai","上海",["16 Jan 2027","2027年1月16日"],["The next stamp","下一枚印章"]]];
 const KIT=[[["Business","商业"],["Business development, e-commerce operations, product development, pricing, market research, inventory, retail","商务拓展、电商运营、产品开发、定价、市场调研、库存、零售"]],[["Digital","数字"],["Website development, digital marketing, data analysis, Excel, Google Workspace, AI tools","网站开发、数字营销、数据分析、Excel、Google Workspace、AI 工具"]],[["People","团队"],["Public speaking, negotiation, stakeholder engagement, team leadership, cross-cultural work","演讲、谈判、沟通协调、团队领导、跨文化合作"]]];
@@ -104,6 +105,14 @@ const pass=go=>{const n=who||(L?"你的名字":"Your name"),h=hash(n+pick),w=WHY
 const copy=(s,done)=>{const old=()=>{const a=document.createElement("textarea");a.value=s;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();let k=false;try{k=document.execCommand("copy")}catch(e){}a.remove();done(k)};try{navigator.clipboard.writeText(s).then(()=>done(true),old)}catch(e){old()}};
 const why=()=>$("why").innerHTML=WHY.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pick}">${t(w[0])}</button>`).join("");
 
+/* phrase audio: one player, so a new phrase stops the last */
+const EAR='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.7 5.5q5.6 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const snd=new Audio();let on=null,open=0;
+const hush=()=>{snd.pause();if(on){on.classList.remove("on");on=null}};
+snd.onended=hush;
+const say=(b,i,r)=>{const again=on===b;hush();if(again)return;const f="audio/"+(i+1)+".mp3";if(snd.dataset.f!==f){snd.src=f;snd.dataset.f=f}
+ snd.currentTime=0;snd.defaultPlaybackRate=snd.playbackRate=r;on=b;b.classList.add("on");const p=snd.play();if(p&&p.catch)p.catch(e=>{if(e.name!=="AbortError")hush()})};
+
 /* draw everything in the chosen language */
 const draw=first=>{document.documentElement.lang=L?"zh-CN":"en";$("en").setAttribute("aria-pressed",!L);$("zh").setAttribute("aria-pressed",!!L);
  document.querySelectorAll("[data-zh]").forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.textContent;e.textContent=L?e.dataset.zh:e.dataset.en});
@@ -111,7 +120,7 @@ const draw=first=>{document.documentElement.lang=L?"zh-CN":"en";$("en").setAttri
  else[...$("rows").children].forEach((r,i)=>{roll(r.children[2],t(V[i].t),i);roll(r.children[3],t(V[i].s),i)});
  $("tix").innerHTML=V.map((v,i)=>`<article class="tk" id="v${i}" style="--k:${v.k}"><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true">${PIC[i]}</svg><u>${v.w}</u><s>${esc(t(v.s))}</s></div><div class="m"><small>${esc(t(v.cat))}</small><h3>${esc(t(v.n))}</h3><p>${esc(t(v.d))}</p><ul>${v.g.map(g=>`<li>${esc(t(g))}</li>`).join("")}</ul></div></article>`).join("");
  $("want").innerHTML=WANT.map(w=>`<div><h3>${t(w[0])}</h3><p>${t(w[1])}</p></div>`).join("");
- $("ph").innerHTML=PH.map((p,i)=>`<button type="button" data-i="${i}"><b lang="zh">${p[0]}</b><span>${L?p[1]:p[2]}</span></button>`).join("");
+ $("ph").innerHTML=PH.map((p,i)=>`<div class="pc"><button type="button" class="show" data-i="${i}"><b lang="zh">${p[0]}</b><em>${p[1]}</em><span lang="en">${p[2]}</span></button><button type="button" class="say" data-say="${i}" aria-label="${L?"播放":"Listen"}: ${esc(p[0])}">${EAR}<span>${L?"播放":"Listen"}</span></button></div>`).join("");
  $("fig").innerHTML=FIG.map(f=>`<div><b data-v="${f[0]}" data-a="${f[1]}" data-z="${f[2]}">${f[1]+f[0]+f[2]}</b><span>${t(f[3])}</span></div>`).join("");
  $("stamps").innerHTML=AW.map((a,i)=>`<div class="sp" style="--sc:${["#c4210a","#1d3fc4","#0c0c0c","#7a1f8f"][i%4]};--r:${[-4,3,-2,5,3,-5,2,-6][i]}deg;--br:${["50%/42%","18px","26px 90px","18px"][i%4]}"><b>${esc(a[L])}</b><i>${t(a[2])}</i><span>${t(a[3])}</span></div>`).join("");
  $("kit").innerHTML=KIT.map(k=>`<div><h3>${t(k[0])}</h3><p>${t(k[1])}</p></div>`).join("");
@@ -125,7 +134,7 @@ const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach
  else if(e.matches(".row"))[...e.children].forEach(c=>c.dataset.t&&roll(c,c.dataset.t,n%9));
  else if(e.dataset.v){if(calm)return;const v=+e.dataset.v,s=performance.now(),f=N=>{const q=Math.min(1,(N-s)/1300);e.textContent=e.dataset.a+Math.round(v*(1-(1-q)**4))+e.dataset.z;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
  else enter(e,[{transform:`translateY(90px) rotate(${n%2?3:-3}deg)`,opacity:0},{transform:"none",opacity:1}],{delay:(n%3)*90})}),{rootMargin:"0px 0px -4% 0px"}):null;
-const seen=new Set();const watch=()=>{if(!io)return;document.querySelectorAll(".tk,.sp,#rows .row,.fig b,.want div,.ph button,.stops div,.ab,.band h2").forEach(e=>{const k=e.className+[...e.parentNode.children].indexOf(e)+(e.closest("section,footer")||{}).id;if(!seen.has(k)){seen.add(k);io.observe(e)}})};
+const seen=new Set();const watch=()=>{if(!io)return;document.querySelectorAll(".tk,.sp,#rows .row,.fig b,.want div,.pc,.stops div,.ab,.band h2").forEach(e=>{const k=e.className+[...e.parentNode.children].indexOf(e)+(e.closest("section,footer")||{}).id;if(!seen.has(k)){seen.add(k);io.observe(e)}})};
 
 const lang=l=>{L=l;try{localStorage.setItem("lang",l?"zh":"en")}catch(e){}V.forEach((v,i)=>{const r=$("rows").children[i];if(r)r.children[2].dataset.t=t(v.t);if(r)r.children[3].dataset.t=t(v.s)});draw()};
 $("en").onclick=()=>lang(0);$("zh").onclick=()=>lang(1);
@@ -134,7 +143,9 @@ const doPrint=()=>{who=$("pname").value.trim();pass(true)};
 $("print").onclick=doPrint;$("pname").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)doPrint()};
 $("cm").onclick=()=>copy(msg,k=>$("note").textContent=k?(L?"已复制，粘贴发给我即可。":"Copied. Paste it anywhere and send it to ")+(L?" "+EMAIL:EMAIL):msg);
 $("links").onclick=e=>{const b=e.target.closest("button");if(b)copy(b.dataset.c,k=>{if(!k)return;b.textContent=L?"已复制":"Copied";setTimeout(()=>{b.textContent=b.dataset.c},1600)})};
-$("ph").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=PH[b.dataset.i];$("dz").textContent=p[0];$("dp").textContent=p[1];$("de").textContent=p[2];$("dlg").showModal()};
+$("dlg").onclick=e=>{const b=e.target.closest(".say");if(b)say(b,open,+b.dataset.r)};
+$("dlg").addEventListener("close",hush);
+$("ph").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.say){say(b,+b.dataset.say,1);return}hush();open=+b.dataset.i;const p=PH[open];$("dz").textContent=p[0];$("dp").textContent=p[1];$("de").textContent=p[2];$("dlg").showModal()};
 $("dx").onclick=()=>$("dlg").close();
 draw(true);setInterval(tick,1000);
 /* on claude.ai only: keep what a visitor typed when the page updates */
