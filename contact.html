@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book a seat · Soham Handa</title>
+<meta name="claude:search" content="Personal portfolio site of Soham Handa, a student founder heading to Shanghai. Airport theme with a giant split-flap board, a scroll-driven landing over the Shanghai skyline, boarding-pass project cards, passport-stamp awards and Mandarin phrase cards. Switches between English and Simplified Chinese.">
+<meta name="description" content="Soham Handa: founder and builder. Leeds to Gurugram to Shanghai. 创业者，2027年1月抵达上海。">
+<meta property="og:title" content="Soham Handa · Next stop Shanghai 下一站上海">
+<meta property="og:description" content="Founder and builder, landing in Shanghai on 16 January 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff3b1f'/%3E%3Cpath d='M4 17l24-9-8 18-5-7z' fill='%230c0c0c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="phd">
+  <nav><a class="home" href="index.html">SOHAM HANDA</a><div class="l"><a href="shanghai.html" data-zh="在上海">Shanghai</a><a href="work.html" data-zh="项目">Work</a><a href="about.html" data-zh="关于我">About</a><a href="contact.html" data-zh="联系我" aria-current="page">Book a seat</a></div>
+    <div class="lang" role="group" aria-label="Language 语言"><button type="button" id="en">EN</button><button type="button" id="zh" lang="zh">中文</button></div>
+  </nav>
+  <h1 class="pt" data-zh="订个座位">Book a seat</h1>
+  <p class="ps" data-zh="合作、职位，或者需要一个能把事做成的人的品牌。">Collabs, roles or a brand that needs someone who ships.</p>
+</header>
+
+<section class="band book" id="book"><div class="wrap">
+  <h2 data-zh="订个座位">Book a seat</h2>
+  <p class="lede" data-zh="想一起做点什么？打印你的登机牌，发给我。">Want to build something together? Print your boarding pass and send it my way.</p>
+  <div class="bk">
+    <div><label for="pname" data-zh="你的名字">Your name</label><input id="pname" maxlength="24" autocomplete="name">
+      <div class="lb" data-zh="为什么登机？">Why are you boarding?</div><div class="why" id="why"></div>
+      <button class="go" type="button" id="print" data-zh="打印登机牌">Print my pass</button></div>
+    <div><div class="slot"><div class="pass" id="pass"></div></div>
+      <div class="btns"><button type="button" id="cm" data-zh="复制留言">Copy my message</button><a id="ml" href="mailto:handasoham@gmail.com" data-zh="发邮件">Email it</a></div>
+      <p id="note" role="status"></p></div>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap">
+  <h2 data-zh="一起做点大事">Let's build something</h2>
+  <p class="lede" data-zh="欢迎联系我：商务拓展、运营、咨询、电商、市场，或任何值得做出来的想法。">Open to business development, operations, consulting, e-commerce and marketing work, and to anyone building something worth shipping.</p>
+  <div class="btns" id="links"></div>
+  <p class="fine">© 2026 Soham Handa · <span data-zh="利兹 / 古尔冈 / 上海">Leeds / Gurugram / Shanghai</span></p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
